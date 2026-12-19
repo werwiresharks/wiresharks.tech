@@ -1,9 +1,10 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "@phosphor-icons/react";
-import { CONTACT_EMAIL, CONTACT_HREF, GITHUB_HREF } from "../site";
+import { CONTACT_EMAIL, CONTACT_HREF, GITHUB_HREF, PARENT_HREF } from "../site";
 import { LogoMark } from "./LogoMark";
 import { Wordmark } from "./Wordmark";
 import { RaptorWordmark } from "./RaptorWordmark";
+import { CloveWordmark } from "./CloveWordmark";
 
 const PRODUCTS = [
   { to: "/raptor", label: <RaptorWordmark />, note: "Agent" },
@@ -21,6 +22,10 @@ export function Footer() {
             <Wordmark />
           </Link>
           <p>Autonomous cybersecurity. An agent, and the local, open-weight model that powers it.</p>
+          <a className="footer-parent" href={PARENT_HREF} target="_blank" rel="noreferrer">
+            a <CloveWordmark /> company
+            <span className="sr-only">(opens in a new tab)</span>
+          </a>
         </div>
         <nav className="footer-col" aria-label="Products">
           <h2 className="label">Products</h2>

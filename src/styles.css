@@ -2384,6 +2384,28 @@ main:focus {
   color: var(--muted);
 }
 
+/* Parent endorsement under the footer blurb. The wordmark is sized at the brand's 28px minimum and dropped so its letters sit on the text baseline (the file has 26/188 of its height below the baseline). */
+.footer-parent {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4em;
+  margin-top: 20px;
+  font-size: var(--fs-small);
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+.footer-parent:hover,
+.footer-parent:focus-visible {
+  color: var(--fg);
+}
+.footer-parent .clove-wordmark {
+  flex: none;
+  height: 28px;
+  width: auto;
+  transform: translateY(calc(28px * 26 / 188));
+}
+
 .not-found {
   padding-block: clamp(120px, 18vw, 220px);
 }

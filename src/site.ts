@@ -2,6 +2,8 @@
 export const CONTACT_EMAIL = "hello@wiresharks.tech";
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`;
 export const GITHUB_HREF = "https://github.com/werwiresharks";
+/** Wiresharks is a Clove company. */
+export const PARENT_HREF = "https://cloverobots.com";
 
 /** Primary navigation. Every entry is a real route or an anchor on one. */
 export const NAV = [
