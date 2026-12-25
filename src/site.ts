@@ -11,5 +11,3 @@ export const NAV = [
   { to: "/talon", label: "talon-1", wordmark: false },
 ] as const;
 
-/** Release: midnight, December 25, 2026, US Eastern. */
-export const RELEASE = new Date("2026-12-25T00:00:00-05:00");

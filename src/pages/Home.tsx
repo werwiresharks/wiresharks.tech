@@ -22,7 +22,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "What is talon-1?",
-    "talon-1 is the open-weight security model that powers raptor. It is a 27B model, fine-tuned for offensive and defensive security work. It runs on your machine. It ships with its evaluations on December 25, 2026.",
+    "talon-1 is the open-weight security model that powers raptor. It is a 27B model, fine-tuned for offensive and defensive security work. It runs on your machine. Its release is delayed pending further review, and a revised timeline will be announced.",
   ],
   [
     "Does the model refuse security questions?",
@@ -264,7 +264,7 @@ export function Home() {
         <span className="home-section-landing" data-home-stop="closing" aria-hidden="true" />
         <Closing
           title="No cloud. No refusals."
-          text="talon-1 weights, its evaluations, raptor and Harness ship together on December 25, 2026."
+          text="talon-1 weights, its evaluations, raptor and Harness will ship together. The release is delayed pending further review."
         />
       </div>
     </div>

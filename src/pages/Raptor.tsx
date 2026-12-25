@@ -179,7 +179,7 @@ export function Raptor() {
 
       <Closing
         title="raptor runs talon-1 by default."
-        text="Both ship together on December 25, 2026."
+        text="Both will ship together. The release is delayed pending further review."
         mark={<RaptorMarkDrawn />}
       />
     </>

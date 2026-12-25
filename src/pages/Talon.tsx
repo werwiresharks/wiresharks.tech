@@ -30,7 +30,7 @@ const SPEC = [
   ["Inference", "llama.cpp, vLLM, Apple Silicon"],
   ["Platforms", "macOS, Windows, Linux"],
   ["Weights", "Open"],
-  ["Release", "December 25, 2026"],
+  ["Release", "Delayed — to be announced"],
 ];
 
 export function Talon() {
@@ -54,6 +54,84 @@ export function Talon() {
         talon-1 is the open-weight security model that powers raptor<RaptorReg />. It is fine-tuned for
         offensive and defensive security work. After you install it, it runs on your machine.
       </PageHead>
+
+      <section className="announcement section tone-dark" id="delay" aria-labelledby="delay-title">
+        <div className="wrap announcement-layout">
+          <div className="announcement-meta">
+            <Reveal as="p" className="label">
+              <span className="index">Announcement</span> / Release update
+            </Reveal>
+            <Reveal as="p" delay={60} className="announcement-date">
+              <time dateTime="2026-12-24">December 24, 2026</time>
+            </Reveal>
+            <Reveal as="p" delay={120} className="announcement-status">
+              <i aria-hidden="true" />
+              Delayed — new date to be announced
+            </Reveal>
+          </div>
+          <article className="announcement-body">
+            <Reveal as="h2" delay={60} words>
+              <span id="delay-title">
+                <Words>Wiresharks delays release of talon-1 amid mounting cyber instability.</Words>
+              </span>
+            </Reveal>
+            <Reveal as="p" delay={120} className="announcement-lede">
+              The open-weight security model originally scheduled for December 25 will be held
+              pending further review.
+            </Reveal>
+            <Reveal delay={180} className="announcement-text">
+              <p>
+                Wiresharks today announced that it is delaying the release of talon-1, its
+                open-weight model for offensive and defensive security work, which had been
+                scheduled for December 25, 2026. The delay also applies to the evaluations and
+                release package planned to ship alongside the model. A revised release timeline
+                will be announced following further review.
+              </p>
+              <p>
+                talon-1 is a 27-billion-parameter model designed to run locally and offline,
+                supporting vulnerability research, reverse engineering, secure coding, incident
+                response, and authorized red teaming. Wiresharks built talon-1 for defenders who
+                need capable security tooling without sending code, credentials, or findings to a
+                cloud service.
+              </p>
+              <p>
+                That mission has not changed. The environment into which talon-1 would be
+                released has.
+              </p>
+              <p>
+                Amid mounting cyber instability, Wiresharks has concluded that releasing a
+                capable, open-weight security model on the original schedule would be
+                irresponsible. Open weights cannot be recalled, rate-limited, or withdrawn once
+                they are public. A release decision made for a stable environment cannot simply
+                be carried into an unstable one.
+              </p>
+              <blockquote>
+                <p>
+                  “We built talon-1 to put serious capability in defenders’ hands, on their own
+                  machines. We still believe in that. But open weights are a one-way door, and
+                  the timing of a release is part of its safety case. Right now, the responsible
+                  decision is to wait.”
+                </p>
+                <footer>Tarushv Kosgi, CEO, Wiresharks</footer>
+              </blockquote>
+              <p>
+                During the delay, Wiresharks will extend its evaluation of talon-1, including
+                additional testing of misuse scenarios and the model’s behavior outside
+                authorized security contexts, and will consult with security practitioners on the
+                conditions for a responsible release. The company will publish its revised
+                timeline and release criteria before making the weights available.
+              </p>
+              <p>
+                Wiresharks recognizes that many defenders were preparing to evaluate talon-1 this
+                week, and apologizes for the disruption to those plans. The company would rather
+                disappoint its users for a season than add capable offensive tooling to an already
+                unstable environment.
+              </p>
+              <p>Further updates will be posted at wiresharks.tech.</p>
+            </Reveal>
+          </article>
+        </div>
+      </section>
 
       <Feature
         index="01"
@@ -168,7 +246,7 @@ export function Talon() {
         panel={
           <Console
             title="talon-1 / eval"
-            note="Illustrative · results ship Dec 25, 2026"
+            note="Illustrative · results ship with the release"
             lines={[
               "$ raptor eval talon-1 --suite cyber-bench --compare base,no-refusals",
               "running 1,200 tasks · vuln-id, re, secure-coding, soc",
@@ -214,8 +292,8 @@ export function Talon() {
       </section>
 
       <Closing
-        title="Open weights. December 25."
-        text="talon-1 ships with its evaluations, raptor and Harness."
+        title="Open weights. Delayed."
+        text="talon-1 will ship with its evaluations, raptor and Harness. A revised timeline will be announced following further review."
         mark={<TalonOrb />}
       />
     </>
