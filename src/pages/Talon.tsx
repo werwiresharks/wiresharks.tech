@@ -112,7 +112,7 @@ export function Talon() {
                   the timing of a release is part of its safety case. Right now, the responsible
                   decision is to wait.”
                 </p>
-                <footer>Tarushv Kosgi, CEO, Wiresharks</footer>
+                <footer>Jatin Sao, CRO of Clove</footer>
               </blockquote>
               <p>
                 During the delay, Wiresharks will extend its evaluation of talon-1, including
