@@ -2217,6 +2217,57 @@ main:focus {
   line-height: 1.6;
   color: var(--muted);
 }
+.ctf-hosted {
+  padding-top: 0;
+}
+.ctf-hosted-lead {
+  font-family: var(--mono);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.ctf-hosted-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.ctf-hosted-card {
+  display: block;
+  height: 100%;
+  padding: clamp(24px, 3vw, 36px);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background var(--dur-2) var(--ease-out);
+}
+.ctf-hosted-card:hover {
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+}
+.ctf-hosted-meta {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ctf-hosted-card h3 {
+  margin-top: 16px;
+  font-size: var(--fs-h3);
+  letter-spacing: -0.03em;
+}
+.ctf-hosted-card h3 span {
+  color: var(--red-text);
+}
+.ctf-hosted-card p {
+  margin-top: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+@media (max-width: 599px) {
+  .ctf-hosted-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .ctf-roster {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

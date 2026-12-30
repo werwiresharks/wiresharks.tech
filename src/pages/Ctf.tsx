@@ -46,22 +46,6 @@ const EVENTS = [
     note: "University of Michigan · 622-team field · 2,950 pts",
   },
   {
-    name: "IndyHAX 2026",
-    date: "Jun 7, 2026",
-    place: "Hosts",
-    who: "Tarushv · Lalith · Abhinav",
-    status: "Founded",
-    note: "Independence HS's first CTF/hackathon · 18 teams · 150+ challenges",
-  },
-  {
-    name: "CyberSummit 2026",
-    date: "May 2026",
-    place: "Hosts",
-    who: "Tarushv · Lalith",
-    status: "Co-organized",
-    note: "Student-led cybersecurity summit and workshops",
-  },
-  {
     name: "GMU Cyber Security Drone Competition",
     date: "Apr 2026",
     place: "1st",
@@ -142,6 +126,25 @@ const EVENTS = [
     note: "Lalith and Abhinav National Cyber Scholars · Tarushv finalist",
   },
 ] as const;
+
+const HOSTED = [
+  {
+    name: "IndyHAX 2026",
+    href: "https://indyhax.com/",
+    date: "Jun 7, 2026",
+    who: "Tarushv \u00b7 Lalith \u00b7 Abhinav",
+    detail:
+      "Independence High School's first CTF and hackathon \u2014 18 teams, 150+ challenges, founded and run by the team.",
+  },
+  {
+    name: "CyberSummit 2026",
+    href: "https://tarushv.com/cybersummit",
+    date: "May 30, 2026",
+    who: "Tarushv \u00b7 Lalith",
+    detail:
+      "A one-day cybersecurity summit for Loudoun County students at Briar Woods High School, co-organized by the team.",
+  },
+];
 
 const ROSTER = [
   {
@@ -294,7 +297,7 @@ export function Ctf() {
               </span>
             </Reveal>
             <Reveal as="p" delay={120} className="section-lede">
-              Every competition, placement and current run in one record — team events first, then the players’ own results and the events they built.
+              Every competition, placement and current run in one record — team events first, then the players’ own results.
             </Reveal>
           </header>
 
@@ -332,6 +335,35 @@ export function Ctf() {
           <Reveal as="p" delay={80} className="ctf-table-note">
             The idktheCTF title was won as Indy Geniuses. The team now plays as Wiresharks. CTFtime results are recorded on the team profile; player honors are as listed on their LinkedIn profiles and personal sites.
           </Reveal>
+        </div>
+      </section>
+
+      <section className="section ctf-hosted" aria-label="Competitions we organized">
+        <div className="wrap">
+          <Reveal as="p" className="ctf-hosted-lead">
+            btw, we organized these comps:
+          </Reveal>
+          <div className="ctf-hosted-grid">
+            {HOSTED.map((event, index) => (
+              <Reveal key={event.name} delay={index * 60}>
+                <a
+                  className="ctf-hosted-card"
+                  href={event.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${event.name} website (opens in a new tab)`}
+                >
+                  <span className="ctf-hosted-meta">
+                    {event.date} \u00b7 {event.who}
+                  </span>
+                  <h3>
+                    {event.name} <span aria-hidden="true">\u2197</span>
+                  </h3>
+                  <p>{event.detail}</p>
+                </a>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
