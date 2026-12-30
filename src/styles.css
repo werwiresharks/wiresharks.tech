@@ -2165,7 +2165,7 @@ main:focus {
 }
 .ctf-table {
   width: 100%;
-  min-width: 760px;
+  min-width: 860px;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
@@ -2200,6 +2200,10 @@ main:focus {
 .ctf-table td {
   color: var(--fg-2);
   white-space: nowrap;
+}
+.ctf-table .ctf-table-who {
+  white-space: normal;
+  min-width: 180px;
 }
 .ctf-table .ctf-table-place {
   font-family: var(--mono);

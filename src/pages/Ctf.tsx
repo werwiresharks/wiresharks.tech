@@ -2,10 +2,14 @@ import { Reveal, Words } from "../components/Reveal";
 import { CONTACT_HREF, CTFTIME_HREF, GITHUB_HREF } from "../site";
 
 const ACHIEVEMENTS = [
-  ["1st", "idktheCTF 2026", "Champions in a 610-team field."],
+  ["1st", "idktheCTF 2026", "Champions of 1,387 registered teams. 37,539 points, 113 solves."],
+  ["1st", "GMU Cyber Security Drone Competition", "The only high school team in the field, and it won."],
+  ["1st", "CyberSlam AI Attack & Response", "Plus 5th of 70+ in the Slam the CTF."],
+  ["3rd", "Lockheed Martin CyberQuest", "National competition, Bethesda. 5,150 points."],
+  ["3rd", "LoveBytes CTF", "Podium finish in a 36-team field at Virginia Tech."],
   ["4th", "WolvCTF 2026", "Top five in a 622-team field."],
+  ["Top scorer", "Virginia HS Cyber Cup", "Advanced category. Team finished 5th."],
   ["#746", "CTFtime overall", "131.441 rating points in 2026."],
-  ["03", "Events completed", "One title, one top five, one current run."],
 ] as const;
 
 const EVENTS = [
@@ -13,8 +17,7 @@ const EVENTS = [
     name: "0xvoid CTF 2026",
     date: "Dec 29–31, 2026",
     place: "—",
-    points: "—",
-    rating: "—",
+    who: "Wiresharks",
     status: "In play",
     note: "Current event",
   },
@@ -22,28 +25,121 @@ const EVENTS = [
     name: "idktheCTF 2026",
     date: "Dec 25–27, 2026",
     place: "1st",
-    points: "37,539",
-    rating: "Unrated",
+    who: "Wiresharks",
     status: "Champions",
-    note: "Won as Indy Geniuses",
+    note: "Won as Indy Geniuses · 37,539 pts · 113 solves",
   },
   {
     name: "bi0sCTF 2026",
     date: "Dec 5–6, 2026",
     place: "98th",
-    points: "1,510",
-    rating: "50.629",
+    who: "Wiresharks",
     status: "Finished",
-    note: "451-team field",
+    note: "451-team field · 1,510 pts",
   },
   {
     name: "WolvCTF 2026",
     date: "Nov 20–22, 2026",
     place: "4th",
-    points: "2,950",
-    rating: "80.813",
+    who: "Wiresharks",
     status: "Top five",
-    note: "622-team field",
+    note: "622-team field · 2,950 pts",
+  },
+  {
+    name: "IndyHAX 2026",
+    date: "Jun 7, 2026",
+    place: "Hosts",
+    who: "Tarushv · Lalith · Abhinav",
+    status: "Founded",
+    note: "Independence HS's first CTF/hackathon · 18 teams · 150+ challenges",
+  },
+  {
+    name: "CyberSummit 2026",
+    date: "May 2026",
+    place: "Hosts",
+    who: "Tarushv · Lalith",
+    status: "Co-organized",
+    note: "Student-led cybersecurity summit and workshops",
+  },
+  {
+    name: "GMU Cyber Security Drone Competition",
+    date: "Apr 2026",
+    place: "1st",
+    who: "Tarushv · Lalith · Abhinav",
+    status: "Champions",
+    note: "Only high school team competing",
+  },
+  {
+    name: "Lockheed Martin CyberQuest",
+    date: "Mar 2026",
+    place: "3rd",
+    who: "Tarushv · Abhinav",
+    status: "Podium",
+    note: "Bethesda, MD · 5,150 pts",
+  },
+  {
+    name: "CyberSlam 2026",
+    date: "Mar 10, 2026",
+    place: "1st / 5th",
+    who: "Tarushv",
+    status: "Champion",
+    note: "1st AI Attack & Response · 5th of 70+ in Slam the CTF",
+  },
+  {
+    name: "Virginia HS Cyber Cup",
+    date: "Mar 7, 2026",
+    place: "5th",
+    who: "Tarushv · Abhinav",
+    status: "Top scorer",
+    note: "Advanced category · Tarushv top scorer",
+  },
+  {
+    name: "LoveBytes CTF",
+    date: "Feb 2026",
+    place: "3rd",
+    who: "Tarushv · Abhinav",
+    status: "Podium",
+    note: "36-team field · Virginia Tech",
+  },
+  {
+    name: "FBLA Network Design",
+    date: "2026",
+    place: "1st",
+    who: "Tarushv · Abhinav",
+    status: "Regional champions",
+    note: "Tarushv also 6th at Virginia State",
+  },
+  {
+    name: "Commonwealth Cyber Cup",
+    date: "Mar 2025",
+    place: "4th",
+    who: "Tarushv",
+    status: "Top five",
+    note: "Germanna Community College",
+  },
+  {
+    name: "CyberPatriot",
+    date: "3 seasons",
+    place: "Platinum",
+    who: "Abhinav · Lalith",
+    status: "Semifinalists",
+    note: "Abhinav Platinum tier · Lalith team captain, semifinals",
+  },
+  {
+    name: "picoCTF",
+    date: "—",
+    place: "4th",
+    who: "Lalith",
+    status: "Top 1%",
+    note: "4th of 622 teams, as listed by Lalith",
+  },
+  {
+    name: "National Cyber Scholarship",
+    date: "2024",
+    place: "Scholar",
+    who: "Lalith · Abhinav · Tarushv",
+    status: "Honored",
+    note: "Lalith and Abhinav National Cyber Scholars · Tarushv finalist",
   },
 ] as const;
 
@@ -142,7 +238,7 @@ export function Ctf() {
                 <p className="label">Best finish</p>
                 <p className="ctf-scoreboard-place">01</p>
                 <p className="ctf-scoreboard-event">idktheCTF 2026</p>
-                <p className="ctf-scoreboard-note">Champions · 610-team field</p>
+                <p className="ctf-scoreboard-note">Champions · 1,387 registered teams</p>
               </div>
               <dl className="ctf-scoreboard-rows">
                 <div>
@@ -171,11 +267,11 @@ export function Ctf() {
             </Reveal>
             <Reveal as="h2" delay={60} words>
               <span id="ctf-achievements-title">
-                <Words>A title. A top five. Room to climb.</Words>
+                <Words>Titles across the board.</Words>
               </span>
             </Reveal>
             <Reveal as="p" delay={120} className="section-lede">
-              The record is short because the team is new. It already reaches the top of the board.
+              Team results and player honors from every cybersecurity competition on the record.
             </Reveal>
           </header>
 
@@ -203,7 +299,7 @@ export function Ctf() {
               </span>
             </Reveal>
             <Reveal as="p" delay={120} className="section-lede">
-              Every event, placement and current run in one record.
+              Every competition, placement and current run in one record — team events first, then the players’ own results and the events they built.
             </Reveal>
           </header>
 
@@ -214,8 +310,7 @@ export function Ctf() {
                   <th scope="col">Event</th>
                   <th scope="col">Date</th>
                   <th scope="col">Place</th>
-                  <th scope="col">CTF pts</th>
-                  <th scope="col">Rating</th>
+                  <th scope="col">Who</th>
                   <th scope="col">Status</th>
                 </tr>
               </thead>
@@ -228,10 +323,9 @@ export function Ctf() {
                     </th>
                     <td>{event.date}</td>
                     <td className="ctf-table-place">{event.place}</td>
-                    <td>{event.points}</td>
-                    <td>{event.rating}</td>
+                    <td className="ctf-table-who">{event.who}</td>
                     <td>
-                      <span className={`tag${event.status === "Champions" ? " tag-ok" : ""}`}>
+                      <span className={`tag${["Champions", "Champion", "Founded"].includes(event.status) ? " tag-ok" : ""}`}>
                         {event.status}
                       </span>
                     </td>
@@ -241,7 +335,7 @@ export function Ctf() {
             </table>
           </Reveal>
           <Reveal as="p" delay={80} className="ctf-table-note">
-            The idktheCTF title was won as Indy Geniuses. The team now plays as Wiresharks. Results and rating points are recorded on CTFtime.
+            The idktheCTF title was won as Indy Geniuses. The team now plays as Wiresharks. CTFtime results are recorded on the team profile; player honors are as listed on their LinkedIn profiles and personal sites.
           </Reveal>
         </div>
       </section>
