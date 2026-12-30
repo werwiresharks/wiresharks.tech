@@ -2253,11 +2253,6 @@ main:focus {
 .ctf-roster .label {
   margin-top: 8px;
 }
-.ctf-roster-bio {
-  margin-top: 16px;
-  line-height: 1.6;
-  color: var(--muted);
-}
 .ctf-roster-social {
   margin-top: auto;
   padding-top: 28px;

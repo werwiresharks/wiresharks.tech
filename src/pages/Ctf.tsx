@@ -6,8 +6,8 @@ const ACHIEVEMENTS = [
   ["1st", "GMU Cyber Security Drone Competition", "The only high school team in the field, and it won."],
   ["1st", "CyberSlam AI Attack & Response", "Plus 5th of 70+ in the Slam the CTF."],
   ["3rd", "Lockheed Martin CyberQuest", "National competition, Bethesda. 5,150 points."],
-  ["3rd", "LoveBytes CTF", "Podium finish in a 36-team field at Virginia Tech."],
-  ["4th", "WolvCTF 2026", "Top five in a 622-team field."],
+  ["3rd", "LoveBytes CTF", "Podium in a 36-team field — and the only team to win the sprint challenge."],
+  ["4th", "WolvCTF 2026", "Top five in a 622-team field at the University of Michigan."],
   ["Top scorer", "Virginia HS Cyber Cup", "Advanced category. Team finished 5th."],
   ["#746", "CTFtime overall", "131.441 rating points in 2026."],
 ] as const;
@@ -43,7 +43,7 @@ const EVENTS = [
     place: "4th",
     who: "Wiresharks",
     status: "Top five",
-    note: "622-team field · 2,950 pts",
+    note: "University of Michigan · 622-team field · 2,950 pts",
   },
   {
     name: "IndyHAX 2026",
@@ -95,11 +95,11 @@ const EVENTS = [
   },
   {
     name: "LoveBytes CTF",
-    date: "Feb 2026",
+    date: "Feb 13, 2026",
     place: "3rd",
     who: "Tarushv · Abhinav",
     status: "Podium",
-    note: "36-team field · Virginia Tech",
+    note: "36-team field · Virginia Tech · sole sprint-challenge winners",
   },
   {
     name: "FBLA Network Design",
@@ -148,31 +148,26 @@ const ROSTER = [
     name: "Tarushv Kosgi",
     role: "Coordination lead",
     linkedin: "https://www.linkedin.com/in/tarushv/",
-    bio: "Bio coming soon.",
   },
   {
     name: "Jatin Sao",
     role: "Player",
     linkedin: "https://www.linkedin.com/in/jatinsao/",
-    bio: "Bio coming soon.",
   },
   {
     name: "Anvit Raj",
     role: "Player",
     linkedin: "https://www.linkedin.com/in/anvit-raj/",
-    bio: "Bio coming soon.",
   },
   {
     name: "Lalith Dasa",
     role: "Player",
     linkedin: "https://www.linkedin.com/in/lalith-eshwar-dasa-053094403/",
-    bio: "Bio coming soon.",
   },
   {
     name: "Abhinav Boora",
     role: "Player",
     linkedin: "https://www.linkedin.com/in/abhinavboora/",
-    bio: "Bio coming soon.",
   },
 ] as const;
 
@@ -366,7 +361,6 @@ export function Ctf() {
                   <span className="ctf-roster-index">{String(index + 1).padStart(2, "0")}</span>
                   <h3>{player.name}</h3>
                   <p className="label">{player.role}</p>
-                  <p className="ctf-roster-bio">{player.bio}</p>
                   <span className="ctf-roster-social">
                     LinkedIn <span aria-hidden="true">↗</span>
                   </span>
