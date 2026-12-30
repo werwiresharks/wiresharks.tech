@@ -72,6 +72,12 @@ const ROSTER = [
     linkedin: "https://www.linkedin.com/in/lalith-eshwar-dasa-053094403/",
     bio: "Bio coming soon.",
   },
+  {
+    name: "Abhinav Boora",
+    role: "Player",
+    linkedin: "https://www.linkedin.com/in/abhinavboora/",
+    bio: "Bio coming soon.",
+  },
 ] as const;
 
 const DISCIPLINES = [
@@ -248,7 +254,7 @@ export function Ctf() {
             </Reveal>
             <Reveal as="h2" delay={60} words>
               <span id="ctf-roster-title">
-                <Words>Four players. One board.</Words>
+                <Words>Five players. One board.</Words>
               </span>
             </Reveal>
           </header>
