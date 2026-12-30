@@ -354,10 +354,10 @@ export function Ctf() {
                   aria-label={`${event.name} website (opens in a new tab)`}
                 >
                   <span className="ctf-hosted-meta">
-                    {event.date} \u00b7 {event.who}
+                    {event.date} · {event.who}
                   </span>
                   <h3>
-                    {event.name} <span aria-hidden="true">\u2197</span>
+                    {event.name} <span aria-hidden="true">↗</span>
                   </h3>
                   <p>{event.detail}</p>
                 </a>
