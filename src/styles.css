@@ -2050,6 +2050,263 @@ main:focus {
 }
 
 /* ==========================================================================
+   CTF team: the product site's editorial system, set as a season record
+   ========================================================================== */
+.ctf-head h1 {
+  max-width: 12ch;
+}
+.ctf-head-status {
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.ctf-head-status .label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.ctf-head-status .label i {
+  width: 6px;
+  height: 6px;
+  background: var(--red);
+}
+.ctf-head-status > p {
+  margin-top: 10px;
+  font-size: var(--fs-lead);
+  color: var(--fg);
+}
+.ctf-head-link {
+  margin-top: 18px;
+}
+.ctf-scoreboard-wrap {
+  width: min(100%, 460px);
+}
+.ctf-scoreboard-main {
+  padding: clamp(28px, 4vw, 44px);
+}
+.ctf-scoreboard-place {
+  margin-top: 18px;
+  font: var(--w-display) clamp(6rem, 12vw, 10rem) / 0.82 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.08em;
+  color: var(--fg);
+}
+.ctf-scoreboard-event {
+  margin-top: 28px;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.ctf-scoreboard-note {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.ctf-scoreboard-rows {
+  border-top: 1px solid var(--line);
+}
+.ctf-scoreboard-rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ctf-scoreboard-rows > div:last-child {
+  border-bottom: 0;
+}
+.ctf-scoreboard-rows dt {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ctf-scoreboard-rows dd {
+  text-align: right;
+  color: var(--fg);
+}
+.ctf-achievements {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.ctf-achievement {
+  min-height: 260px;
+  padding: clamp(24px, 3vw, 40px);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.ctf-achievement:first-child {
+  box-shadow: inset 0 2px 0 var(--red);
+}
+.ctf-achievement-value {
+  font: var(--w-display) var(--fs-stat) / 1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  color: var(--fg);
+}
+.ctf-achievement h3 {
+  margin-top: clamp(48px, 6vw, 76px);
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.ctf-achievement h3 + p {
+  margin-top: 10px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ctf-table-wrap {
+  overflow-x: auto;
+  border-top: 1px solid var(--line-strong);
+}
+.ctf-table {
+  width: 100%;
+  min-width: 760px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.ctf-table th,
+.ctf-table td {
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.ctf-table thead th {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  font-weight: 400;
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.ctf-table tbody th {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.ctf-table tbody th span {
+  display: block;
+  margin-top: 4px;
+  font-size: var(--fs-small);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.ctf-table td {
+  color: var(--fg-2);
+  white-space: nowrap;
+}
+.ctf-table .ctf-table-place {
+  font-family: var(--mono);
+  font-size: var(--fs-h3);
+  color: var(--fg);
+}
+.ctf-table-note,
+.ctf-roster-note {
+  margin-top: 20px;
+  max-width: 68ch;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ctf-roster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+.ctf-roster li {
+  min-height: 190px;
+  padding: clamp(24px, 3vw, 36px);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.ctf-roster-index {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tr-label);
+  color: var(--red-text);
+}
+.ctf-roster h3 {
+  margin-top: clamp(44px, 5vw, 64px);
+  font-size: var(--fs-h3);
+  letter-spacing: -0.03em;
+}
+.ctf-roster .label {
+  margin-top: 8px;
+}
+.ctf-disciplines {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px 24px;
+}
+.ctf-discipline {
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+}
+.ctf-discipline:first-child {
+  border-top-color: var(--red);
+}
+.ctf-discipline h3 {
+  margin-top: 24px;
+  font-size: var(--fs-h3);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+.ctf-discipline p {
+  margin-top: 10px;
+  font-size: var(--fs-small);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ctf-method {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 1023px) {
+  .ctf-achievements,
+  .ctf-disciplines {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ctf-roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1023px) {
+  .ctf-head .ctf-scoreboard-wrap {
+    order: 0;
+    justify-self: start;
+    width: min(100%, 460px);
+  }
+}
+@media (max-width: 599px) {
+  .ctf-achievements,
+  .ctf-roster,
+  .ctf-disciplines,
+  .ctf-method {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ctf-achievement,
+  .ctf-roster li {
+    min-height: 0;
+  }
+  .ctf-achievement h3,
+  .ctf-roster h3 {
+    margin-top: 36px;
+  }
+  .ctf-scoreboard-rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .ctf-scoreboard-rows dd {
+    text-align: left;
+  }
+}
+
+/* ==========================================================================
    Closing
    ========================================================================== */
 .closing-inner {

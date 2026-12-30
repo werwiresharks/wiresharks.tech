@@ -2,6 +2,7 @@
 export const CONTACT_EMAIL = "hello@wiresharks.tech";
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`;
 export const GITHUB_HREF = "https://github.com/werwiresharks";
+export const CTFTIME_HREF = "https://ctftime.org/team/456738";
 /** Wiresharks is a Clove company. */
 export const PARENT_HREF = "https://cloverobots.com";
 
@@ -9,5 +10,6 @@ export const PARENT_HREF = "https://cloverobots.com";
 export const NAV = [
   { to: "/raptor", label: "raptor", wordmark: true },
   { to: "/talon", label: "talon-1", wordmark: false },
+  { to: "/ctf", label: "CTF", wordmark: false },
 ] as const;
 
