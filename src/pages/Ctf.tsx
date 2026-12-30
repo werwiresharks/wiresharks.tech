@@ -48,12 +48,10 @@ const EVENTS = [
 ] as const;
 
 const ROSTER = [
-  ["TK", "Coordination lead"],
+  ["Tarushv Kosgi", "Coordination lead"],
   ["Jatin Sao", "Player"],
   ["Anvit Raj", "Player"],
-  ["Lalith", "Player"],
-  ["Aanya C", "Player"],
-  ["Moose", "Player"],
+  ["Lalith Dasa", "Player"],
 ] as const;
 
 const DISCIPLINES = [
@@ -230,7 +228,7 @@ export function Ctf() {
             </Reveal>
             <Reveal as="h2" delay={60} words>
               <span id="ctf-roster-title">
-                <Words>Six players. One board.</Words>
+                <Words>Four players. One board.</Words>
               </span>
             </Reveal>
           </header>
