@@ -134,7 +134,7 @@ const HOSTED = [
     date: "Jun 7, 2026",
     who: "Tarushv \u00b7 Lalith \u00b7 Abhinav",
     detail:
-      "Independence High School's first CTF and hackathon \u2014 18 teams, 150+ challenges, founded and run by the team.",
+      "Independence High School's first CTF and hackathon: 18 teams, 150+ challenges, and $3K+ in prizes, founded and run by the Wiresharks team.",
   },
   {
     name: "CyberSummit 2026",
@@ -210,8 +210,7 @@ export function Ctf() {
               <Words>Wiresharks CTF.</Words>
             </Reveal>
             <Reveal as="p" delay={120} className="page-lede">
-              A dedicated capture-the-flag team. We claim the board, prove every solve, and write
-              down how it fell.
+              Relentless CTF team. Deep technical mastery with active engagement and problem-solving.
             </Reveal>
             <Reveal delay={180} className="ctf-head-status">
               <span className="label">
@@ -297,7 +296,7 @@ export function Ctf() {
               </span>
             </Reveal>
             <Reveal as="p" delay={120} className="section-lede">
-              Every competition, placement and current run in one record — team events first, then the players’ own results.
+              All comps, placements & live runs in one place.
             </Reveal>
           </header>
 
