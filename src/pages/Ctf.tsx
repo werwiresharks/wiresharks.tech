@@ -48,10 +48,30 @@ const EVENTS = [
 ] as const;
 
 const ROSTER = [
-  ["Tarushv Kosgi", "Coordination lead"],
-  ["Jatin Sao", "Player"],
-  ["Anvit Raj", "Player"],
-  ["Lalith Dasa", "Player"],
+  {
+    name: "Tarushv Kosgi",
+    role: "Coordination lead",
+    linkedin: "https://www.linkedin.com/in/tarushv/",
+    bio: "Bio coming soon.",
+  },
+  {
+    name: "Jatin Sao",
+    role: "Player",
+    linkedin: "https://www.linkedin.com/in/jatinsao/",
+    bio: "Bio coming soon.",
+  },
+  {
+    name: "Anvit Raj",
+    role: "Player",
+    linkedin: "https://www.linkedin.com/in/anvit-raj/",
+    bio: "Bio coming soon.",
+  },
+  {
+    name: "Lalith Dasa",
+    role: "Player",
+    linkedin: "https://www.linkedin.com/in/lalith-eshwar-dasa-053094403/",
+    bio: "Bio coming soon.",
+  },
 ] as const;
 
 const DISCIPLINES = [
@@ -234,11 +254,23 @@ export function Ctf() {
           </header>
 
           <ol className="ctf-roster">
-            {ROSTER.map(([name, role], index) => (
-              <Reveal as="li" key={name} delay={index * 40}>
-                <span className="ctf-roster-index">{String(index + 1).padStart(2, "0")}</span>
-                <h3>{name}</h3>
-                <p className="label">{role}</p>
+            {ROSTER.map((player, index) => (
+              <Reveal as="li" key={player.name} delay={index * 40}>
+                <a
+                  className="ctf-roster-link"
+                  href={player.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`${player.name} on LinkedIn (opens in a new tab)`}
+                >
+                  <span className="ctf-roster-index">{String(index + 1).padStart(2, "0")}</span>
+                  <h3>{player.name}</h3>
+                  <p className="label">{player.role}</p>
+                  <p className="ctf-roster-bio">{player.bio}</p>
+                  <span className="ctf-roster-social">
+                    LinkedIn <span aria-hidden="true">↗</span>
+                  </span>
+                </a>
               </Reveal>
             ))}
           </ol>

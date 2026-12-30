@@ -2220,10 +2220,20 @@ main:focus {
   border-left: 1px solid var(--line);
 }
 .ctf-roster li {
-  min-height: 190px;
-  padding: clamp(24px, 3vw, 36px);
+  min-height: 230px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+}
+.ctf-roster-link {
+  display: flex;
+  min-height: 230px;
+  height: 100%;
+  flex-direction: column;
+  padding: clamp(24px, 3vw, 36px);
+  transition: background var(--dur-2) var(--ease-out);
+}
+.ctf-roster-link:hover {
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
 }
 .ctf-roster-index {
   font-family: var(--mono);
@@ -2238,6 +2248,23 @@ main:focus {
 }
 .ctf-roster .label {
   margin-top: 8px;
+}
+.ctf-roster-bio {
+  margin-top: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.ctf-roster-social {
+  margin-top: auto;
+  padding-top: 28px;
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--fg);
+}
+.ctf-roster-social span {
+  color: var(--red-text);
 }
 .ctf-disciplines {
   display: grid;
