@@ -149,27 +149,37 @@ const HOSTED = [
 const ROSTER = [
   {
     name: "Tarushv Kosgi",
-    role: "Coordination lead",
+    handle: "TK",
+    role: "Captain / coordination",
+    group: "Staff",
     linkedin: "https://www.linkedin.com/in/tarushv/",
   },
   {
     name: "Jatin Sao",
+    handle: "snipinboy",
     role: "Player",
+    group: "Players",
     linkedin: "https://www.linkedin.com/in/jatinsao/",
   },
   {
     name: "Anvit Raj",
+    handle: "",
     role: "Player",
+    group: "Players",
     linkedin: "https://www.linkedin.com/in/anvit-raj/",
   },
   {
     name: "Lalith Dasa",
+    handle: "",
     role: "Player",
+    group: "Players",
     linkedin: "https://www.linkedin.com/in/lalith-eshwar-dasa-053094403/",
   },
   {
     name: "Abhinav Boora",
+    handle: "",
     role: "Player",
+    group: "Players",
     linkedin: "https://www.linkedin.com/in/abhinavboora/",
   },
 ] as const;
@@ -374,31 +384,43 @@ export function Ctf() {
             </Reveal>
             <Reveal as="h2" delay={60} words>
               <span id="ctf-roster-title">
-                <Words>Five players. One board.</Words>
+                <Words>The team.</Words>
               </span>
             </Reveal>
           </header>
 
-          <ol className="ctf-roster">
-            {ROSTER.map((player, index) => (
-              <Reveal as="li" key={player.name} delay={index * 40}>
-                <a
-                  className="ctf-roster-link"
-                  href={player.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`${player.name} on LinkedIn (opens in a new tab)`}
-                >
-                  <span className="ctf-roster-index">{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{player.name}</h3>
-                  <p className="label">{player.role}</p>
-                  <span className="ctf-roster-social">
-                    LinkedIn <span aria-hidden="true">↗</span>
-                  </span>
-                </a>
-              </Reveal>
-            ))}
-          </ol>
+          {["Staff", "Players"].map((group) => (
+            <div key={group} className="ctf-roster-group">
+              <h3 className="ctf-roster-group-title">{group}</h3>
+              <ol className="ctf-roster">
+                {ROSTER.filter((player) => player.group === group).map((player, index) => (
+                  <Reveal as="li" key={player.name} delay={index * 40}>
+                    <a
+                      className="ctf-roster-link"
+                      href={player.linkedin}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${player.name} on LinkedIn (opens in a new tab)`}
+                    >
+                      <span className="ctf-roster-avatar" aria-hidden="true">
+                        {player.name
+                          .split(" ")
+                          .map((part) => part[0])
+                          .join("")}
+                        <i />
+                      </span>
+                      <h4>{player.name}</h4>
+                      {player.handle && <p className="ctf-roster-handle">@{player.handle}</p>}
+                      <p className="label">{player.role}</p>
+                      <span className="ctf-roster-social">
+                        LinkedIn <span aria-hidden="true">↗</span>
+                      </span>
+                    </a>
+                  </Reveal>
+                ))}
+              </ol>
+            </div>
+          ))}
           <Reveal as="p" delay={80} className="ctf-roster-note">
             The CTFtime roster is still being completed; not every player is listed there yet.
           </Reveal>

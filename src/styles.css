@@ -2347,6 +2347,50 @@ main:focus {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.ctf-roster-group {
+  margin-top: clamp(36px, 5vw, 56px);
+}
+.ctf-roster-group-title {
+  margin-bottom: 16px;
+  font-size: var(--fs-h3);
+  letter-spacing: -0.03em;
+}
+.ctf-roster-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  font-family: var(--mono);
+  font-size: var(--fs-ui);
+  letter-spacing: 0.06em;
+  color: var(--fg);
+}
+.ctf-roster-avatar i {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 8px;
+  height: 8px;
+  background: var(--red);
+}
+.ctf-roster h4 {
+  margin-top: 24px;
+  font-size: var(--fs-h3);
+  letter-spacing: -0.03em;
+}
+.ctf-roster-handle {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: var(--fs-small);
+  color: var(--muted);
+}
+.ctf-roster .label {
+  margin-top: 8px;
+}
 .ctf-roster {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
