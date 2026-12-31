@@ -2052,6 +2052,46 @@ main:focus {
 /* ==========================================================================
    CTF team: the product site's editorial system, set as a season record
    ========================================================================== */
+.home-links {
+  border-top: 1px solid var(--line);
+}
+.home-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: baseline;
+  gap: clamp(16px, 4vw, 48px);
+  padding: clamp(20px, 3vw, 30px) 0;
+  border-bottom: 1px solid var(--line);
+  transition: background var(--dur-2) var(--ease-out);
+}
+.home-link:hover {
+  background: color-mix(in srgb, var(--fg) 4%, transparent);
+}
+.home-link-name {
+  font-size: var(--fs-h3);
+  font-weight: var(--w-display);
+  letter-spacing: -0.03em;
+}
+.home-link-note {
+  font-family: var(--mono);
+  font-size: var(--fs-label);
+  letter-spacing: var(--tr-label);
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: right;
+}
+.home-link-arrow {
+  font-size: var(--fs-h3);
+  color: var(--red-text);
+}
+@media (max-width: 599px) {
+  .home-link {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .home-link-note {
+    display: none;
+  }
+}
 .home-head h1 {
   max-width: none;
   font-size: clamp(3rem, 9vw, 8.5rem);

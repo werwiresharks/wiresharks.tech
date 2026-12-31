@@ -1,16 +1,21 @@
 import { Cta } from "../components/Cta";
 import { Reveal, Words } from "../components/Reveal";
 import { RaptorReg } from "../components/RaptorWordmark";
+import { Link } from "react-router-dom";
+import { CONTACT_EMAIL, CONTACT_HREF, CTFTIME_HREF, GITHUB_HREF } from "../site";
 
-const HEADLINES = [
-  ["1st", "idktheCTF 2026", "Champions of 1,387 registered teams. 37,539 points, 113 solves."],
-  [
-    "22nd",
-    "THE FINAL EXPLOIT 2026",
-    "International division finalists at 0xvoid. Qualified for the Grand Finals in Amman, Jordan.",
-  ],
-  ["4th", "WolvCTF 2026", "Top five in a 622-team field at the University of Michigan."],
-  ["3rd", "LoveBytes CTF", "Podium in a 36-team field — and the only team to win the sprint challenge."],
+const LINKS = [
+  { name: "CTF record", note: "Every comp, placement & live run", href: "/ctf", internal: true },
+  { name: "CTFtime", note: "Team profile · #746 overall", href: CTFTIME_HREF, internal: false },
+  { name: "GitHub", note: "github.com/werwiresharks", href: GITHUB_HREF, internal: false },
+  { name: "IndyHAX", note: "btw, we organized this comp", href: "https://indyhax.com/", internal: false },
+  {
+    name: "CyberSummit",
+    note: "btw, we organized this one too",
+    href: "https://tarushv.com/cybersummit",
+    internal: false,
+  },
+  { name: CONTACT_EMAIL, note: "Say hi", href: CONTACT_HREF, internal: false },
 ] as const;
 
 export function Home() {
@@ -41,37 +46,45 @@ export function Home() {
         </div>
       </header>
 
-      <section className="section tone-dark" aria-labelledby="home-results-title">
+      <section className="section tone-dark" aria-labelledby="home-links-title">
         <div className="wrap">
           <header className="section-head">
             <Reveal as="p" className="label">
-              <span className="index">01</span> / Results
+              <span className="index">01</span> / Find us
             </Reveal>
             <Reveal as="h2" delay={60} words>
-              <span id="home-results-title">
-                <Words>Titles across the board.</Words>
+              <span id="home-links-title">
+                <Words>On the board.</Words>
               </span>
-            </Reveal>
-            <Reveal as="p" delay={120} className="section-lede">
-              The headline finishes. Every comp, placement and live run is on the CTF page.
             </Reveal>
           </header>
 
-          <div className="ctf-achievements">
-            {HEADLINES.map(([value, title, note], index) => (
-              <Reveal key={title} delay={index * 60} className="ctf-achievement">
-                <p className="ctf-achievement-value">{value}</p>
-                <h3>{title}</h3>
-                <p>{note}</p>
-              </Reveal>
-            ))}
+          <div className="home-links">
+            {LINKS.map((link, index) => {
+              const inner = (
+                <>
+                  <span className="home-link-name">{link.name}</span>
+                  <span className="home-link-note">{link.note}</span>
+                  <span className="home-link-arrow" aria-hidden="true">
+                    {link.internal ? "→" : "↗"}
+                  </span>
+                </>
+              );
+              return (
+                <Reveal key={link.name} delay={index * 40}>
+                  {link.internal ? (
+                    <Link className="home-link" to={link.href}>
+                      {inner}
+                    </Link>
+                  ) : (
+                    <a className="home-link" href={link.href} target="_blank" rel="noreferrer">
+                      {inner}
+                    </a>
+                  )}
+                </Reveal>
+              );
+            })}
           </div>
-
-          <Reveal delay={120} className="hero-ctas">
-            <Cta to="/ctf" variant="inverse">
-              Full record on the CTF page
-            </Cta>
-          </Reveal>
         </div>
       </section>
 
