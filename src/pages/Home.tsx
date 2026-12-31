@@ -4,6 +4,7 @@ import { CONTACT_EMAIL, CONTACT_HREF, CTFTIME_HREF, GITHUB_HREF, PARENT_HREF } f
 
 const STATS = [
   ["#500", "CTFtime global rank"],
+  ["#32", "National rank"],
   ["180.981", "Rating"],
   ["1st", "idktheCTF 2026"],
   ["22nd", "THE FINAL EXPLOIT 2026, international"],
