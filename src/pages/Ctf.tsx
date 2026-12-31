@@ -86,28 +86,12 @@ export const EVENTS = [
     note: "36-team field · Virginia Tech · sole sprint-challenge winners",
   },
   {
-    name: "FBLA Network Design",
-    date: "2026",
-    place: "1st",
-    who: "Tarushv · Abhinav",
-    status: "Regional champions",
-    note: "Tarushv also 6th at Virginia State",
-  },
-  {
     name: "Commonwealth Cyber Cup",
     date: "Mar 2025",
     place: "4th",
     who: "Tarushv",
     status: "Top five",
     note: "Germanna Community College",
-  },
-  {
-    name: "CyberPatriot",
-    date: "3 seasons",
-    place: "Platinum",
-    who: "Abhinav · Lalith",
-    status: "Semifinalists",
-    note: "Abhinav Platinum tier · Lalith team captain, semifinals",
   },
   {
     name: "picoCTF",
