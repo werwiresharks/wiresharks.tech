@@ -2052,6 +2052,21 @@ main:focus {
 /* ==========================================================================
    CTF team: the product site's editorial system, set as a season record
    ========================================================================== */
+.home-head h1 {
+  max-width: none;
+  font-size: clamp(3rem, 9vw, 8.5rem);
+  letter-spacing: -0.055em;
+}
+.home-head-meta {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line-strong);
+  font-family: var(--mono);
+  font-size: var(--fs-ui);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 .ctf-head h1 {
   max-width: 12ch;
 }
