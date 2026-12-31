@@ -250,39 +250,11 @@ export function Ctf() {
         </div>
       </header>
 
-      <section className="section tone-dark" aria-labelledby="ctf-achievements-title">
-        <div className="wrap">
-          <header className="section-head">
-            <Reveal as="p" className="label">
-              <span className="index">01</span> / Achievements
-            </Reveal>
-            <Reveal as="h2" delay={60} words>
-              <span id="ctf-achievements-title">
-                <Words>Titles across the board.</Words>
-              </span>
-            </Reveal>
-            <Reveal as="p" delay={120} className="section-lede">
-              Team results and player honors from every cybersecurity competition on the record.
-            </Reveal>
-          </header>
-
-          <div className="ctf-achievements">
-            {ACHIEVEMENTS.map(([value, title, note], index) => (
-              <Reveal key={title} delay={index * 60} className="ctf-achievement">
-                <p className="ctf-achievement-value">{value}</p>
-                <h3>{title}</h3>
-                <p>{note}</p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="section" aria-labelledby="ctf-events-title">
         <div className="wrap">
           <header className="section-head">
             <Reveal as="p" className="label">
-              <span className="index">02</span> / Events
+              <span className="index">01</span> / Events
             </Reveal>
             <Reveal as="h2" delay={60} words>
               <span id="ctf-events-title">
@@ -364,7 +336,7 @@ export function Ctf() {
         <div className="wrap">
           <header className="section-head">
             <Reveal as="p" className="label">
-              <span className="index">03</span> / Roster
+              <span className="index">02</span> / Roster
             </Reveal>
             <Reveal as="h2" delay={60} words>
               <span id="ctf-roster-title">
@@ -415,7 +387,7 @@ export function Ctf() {
         <div className="wrap">
           <header className="section-head">
             <Reveal as="p" className="label">
-              <span className="index">04</span> / Disciplines
+              <span className="index">03</span> / Disciplines
             </Reveal>
             <Reveal as="h2" delay={60} words>
               <span id="ctf-disciplines-title">
@@ -440,7 +412,7 @@ export function Ctf() {
         <div className="wrap">
           <header className="section-head">
             <Reveal as="p" className="label">
-              <span className="index">05</span> / Method
+              <span className="index">04</span> / Method
             </Reveal>
             <Reveal as="h2" delay={60} words>
               <span id="ctf-method-title">

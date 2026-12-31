@@ -1,5 +1,5 @@
 import { Reveal, Words } from "../components/Reveal";
-import { ACHIEVEMENTS, EVENTS, HOSTED } from "./Ctf";
+import { ACHIEVEMENTS, HOSTED } from "./Ctf";
 
 export function Achievements() {
   return (
@@ -47,55 +47,6 @@ export function Achievements() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="achievements-events-title">
-        <div className="wrap">
-          <header className="section-head">
-            <Reveal as="p" className="label">
-              <span className="index">02</span> / Events
-            </Reveal>
-            <Reveal as="h2" delay={60} words>
-              <span id="achievements-events-title">
-                <Words>Events we have played.</Words>
-              </span>
-            </Reveal>
-          </header>
-
-          <Reveal className="ctf-table-wrap">
-            <table className="ctf-table">
-              <thead>
-                <tr>
-                  <th scope="col">Event</th>
-                  <th scope="col">Date</th>
-                  <th scope="col">Place</th>
-                  <th scope="col">Who</th>
-                  <th scope="col">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {EVENTS.map((event) => (
-                  <tr key={event.name}>
-                    <th scope="row">
-                      {event.name}
-                      <span>{event.note}</span>
-                    </th>
-                    <td>{event.date}</td>
-                    <td className="ctf-table-place">{event.place}</td>
-                    <td className="ctf-table-who">{event.who}</td>
-                    <td>
-                      <span
-                        className={`tag${["Champions", "Champion", "Founded", "Finalists"].includes(event.status) ? " tag-ok" : ""}`}
-                      >
-                        {event.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </Reveal>
         </div>
       </section>
 
