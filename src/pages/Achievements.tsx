@@ -52,9 +52,6 @@ export function Achievements() {
 
       <section className="section ctf-hosted" aria-label="Competitions we organized">
         <div className="wrap">
-          <Reveal as="p" className="ctf-hosted-lead">
-            btw, we organized these comps:
-          </Reveal>
           <div className="ctf-hosted-grid">
             {HOSTED.map((event, index) => (
               <Reveal key={event.name} delay={index * 60}>
