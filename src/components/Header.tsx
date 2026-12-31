@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { ArrowUpRight, List, X } from "@phosphor-icons/react";
-import { CONTACT_HREF, NAV, PARENT_HREF } from "../site";
+import { CONTACT_HREF, NAV } from "../site";
 import { LogoMark } from "./LogoMark";
 import { Wordmark } from "./Wordmark";
 import { RaptorWordmark } from "./RaptorWordmark";
-import { CloveWordmark } from "./CloveWordmark";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -115,25 +114,10 @@ export function Header() {
   return (
     <header ref={header} className={`masthead${scrolled ? " scrolled" : ""}${open ? " menu-open" : ""}`}>
       <div className={`masthead-bar${dark ? " tone-dark" : ""}`}>
-        <div className="brand-link">
-          <Link className="brand-home" to="/" aria-label="Wiresharks home">
-            <LogoMark />
-          </Link>
-          <span className="brand-stack">
-            <Link className="brand-home" to="/" aria-label="Wiresharks home">
-              <Wordmark />
-            </Link>
-            <a
-              className="brand-parent"
-              href={PARENT_HREF}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="A Clove company (opens cloverobots.com in a new tab)"
-            >
-              a <CloveWordmark /> company
-            </a>
-          </span>
-        </div>
+        <Link className="brand-link" to="/" aria-label="Wiresharks home">
+          <LogoMark />
+          <Wordmark />
+        </Link>
         <button
           ref={toggle}
           type="button"
