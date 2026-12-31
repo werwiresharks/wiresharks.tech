@@ -1,5 +1,5 @@
 /** The only public contact address on the site. */
-export const CONTACT_EMAIL = "hello@wiresharks.tech";
+export const CONTACT_EMAIL = "team@wiresharks.tech";
 export const CONTACT_HREF = `mailto:${CONTACT_EMAIL}`;
 export const GITHUB_HREF = "https://github.com/werwiresharks";
 export const CTFTIME_HREF = "https://ctftime.org/team/456738";
