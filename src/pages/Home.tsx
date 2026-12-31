@@ -1,6 +1,4 @@
-import { Cta } from "../components/Cta";
 import { Reveal, Words } from "../components/Reveal";
-import { RaptorReg } from "../components/RaptorWordmark";
 import { Link } from "react-router-dom";
 import { CONTACT_EMAIL, CONTACT_HREF, CTFTIME_HREF, GITHUB_HREF } from "../site";
 
@@ -88,33 +86,6 @@ export function Home() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="home-raptor-title">
-        <div className="wrap">
-          <header className="section-head">
-            <Reveal as="p" className="label">
-              <span className="index">02</span> / Also building
-            </Reveal>
-            <Reveal as="h2" delay={60} words>
-              <span id="home-raptor-title">
-                <Words>Also building raptor.</Words>
-              </span>
-            </Reveal>
-            <Reveal as="p" delay={120} className="section-lede">
-              The autonomous cybersecurity agent, powered by talon-1, our local open-weight
-              security model.
-            </Reveal>
-          </header>
-
-          <Reveal delay={120} className="hero-ctas">
-            <Cta to="/raptor" variant="secondary">
-              Meet raptor<RaptorReg />
-            </Cta>
-            <Cta to="/talon" variant="secondary">
-              Explore talon-1
-            </Cta>
-          </Reveal>
-        </div>
-      </section>
     </div>
   );
 }
