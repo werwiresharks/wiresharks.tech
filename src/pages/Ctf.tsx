@@ -3,23 +3,23 @@ import { CONTACT_HREF, CTFTIME_HREF, GITHUB_HREF } from "../site";
 
 const ACHIEVEMENTS = [
   ["1st", "idktheCTF 2026", "Champions of 1,387 registered teams. 37,539 points, 113 solves."],
+  ["22nd", "THE FINAL EXPLOIT 2026", "International division finalists at 0xvoid. Qualified for the Grand Finals in Amman, Jordan."],
   ["1st", "GMU Cyber Security Drone Competition", "The only high school team in the field, and it won."],
   ["1st", "CyberSlam AI Attack & Response", "Plus 5th of 70+ in the Slam the CTF."],
   ["3rd", "Lockheed Martin CyberQuest", "National competition, Bethesda. 5,150 points."],
   ["3rd", "LoveBytes CTF", "Podium in a 36-team field — and the only team to win the sprint challenge."],
   ["4th", "WolvCTF 2026", "Top five in a 622-team field at the University of Michigan."],
   ["Top scorer", "Virginia HS Cyber Cup", "Advanced category. Team finished 5th."],
-  ["#746", "CTFtime overall", "131.441 rating points in 2026."],
 ] as const;
 
 const EVENTS = [
   {
-    name: "0xvoid CTF 2026",
+    name: "0xvoid CTF 2026 — THE FINAL EXPLOIT",
     date: "Dec 29–31, 2026",
-    place: "—",
+    place: "22nd",
     who: "Wiresharks",
-    status: "In play",
-    note: "Current event",
+    status: "Finalists",
+    note: "International division · 4,949.00 pts · qualified for the Grand Finals in Amman, Jordan, Mar 2027",
   },
   {
     name: "idktheCTF 2026",
@@ -196,7 +196,7 @@ export function Ctf() {
       <title>CTF team | Wiresharks</title>
       <meta
         name="description"
-        content="Wiresharks is a dedicated capture-the-flag team. Champions of idktheCTF 2026, now playing 0xvoid CTF 2026."
+        content="Wiresharks is a dedicated capture-the-flag team. Champions of idktheCTF 2026 and 22nd-place international finalists at THE FINAL EXPLOIT 2026."
       />
       <link rel="canonical" href="https://wiresharks.tech/ctf" />
 
@@ -214,9 +214,9 @@ export function Ctf() {
             </Reveal>
             <Reveal delay={180} className="ctf-head-status">
               <span className="label">
-                <i aria-hidden="true" /> Current event
+                <i aria-hidden="true" /> Grand finalists
               </span>
-              <p>0xvoid CTF 2026 · Dec 29–31</p>
+              <p>THE FINAL EXPLOIT 2026 · 22nd international · Amman, Jordan, Mar 2027</p>
               <a className="text-link ctf-head-link" href={CTFTIME_HREF} target="_blank" rel="noreferrer">
                 <span className="text-link-label">CTFtime team profile</span>
                 <span aria-hidden="true">↗</span>
@@ -239,8 +239,8 @@ export function Ctf() {
               </div>
               <dl className="ctf-scoreboard-rows">
                 <div>
-                  <dt>Now playing</dt>
-                  <dd>0xvoid CTF</dd>
+                  <dt>Next up</dt>
+                  <dd>Grand Finals · Amman, Mar 2027</dd>
                 </div>
                 <div>
                   <dt>CTFtime overall</dt>
@@ -322,7 +322,7 @@ export function Ctf() {
                     <td className="ctf-table-place">{event.place}</td>
                     <td className="ctf-table-who">{event.who}</td>
                     <td>
-                      <span className={`tag${["Champions", "Champion", "Founded"].includes(event.status) ? " tag-ok" : ""}`}>
+                      <span className={`tag${["Champions", "Champion", "Founded", "Finalists"].includes(event.status) ? " tag-ok" : ""}`}>
                         {event.status}
                       </span>
                     </td>
