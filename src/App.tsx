@@ -6,6 +6,7 @@ import { Home } from "./pages/Home";
 import { Raptor } from "./pages/Raptor";
 import { Talon } from "./pages/Talon";
 import { Ctf } from "./pages/Ctf";
+import { Achievements } from "./pages/Achievements";
 import { LiveConsole } from "./pages/LiveConsole";
 import { usePanelGlow } from "./components/usePanelGlow";
 
@@ -56,6 +57,7 @@ export default function App() {
           <Route path="/talos" element={<Navigate to="/raptor" replace />} />
           <Route path="/talon" element={<Talon />} />
           <Route path="/ctf" element={<Ctf />} />
+          <Route path="/achievements" element={<Achievements />} />
           <Route path="/console" element={<LiveConsole />} />
           <Route path="/products/*" element={<Navigate to="/" replace />} />
           <Route path="/research/*" element={<Navigate to="/" replace />} />

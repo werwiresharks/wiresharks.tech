@@ -2116,6 +2116,52 @@ main:focus {
     display: none;
   }
 }
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: clamp(48px, 7vw, 80px);
+  padding-top: 28px;
+  border-top: 1px solid var(--line-strong);
+}
+.home-stat-value {
+  font-family: var(--mono);
+  font-size: var(--fs-stat);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.home-stat .label {
+  margin-top: 10px;
+}
+.home-about h2 {
+  font-size: var(--fs-h2);
+  letter-spacing: -0.04em;
+}
+.home-about-text {
+  margin-top: 24px;
+  max-width: 62ch;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--fg-2);
+}
+.home-about-links {
+  margin-top: 36px;
+  font-family: var(--mono);
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.home-about-links a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 4px;
+}
+@media (max-width: 767px) {
+  .home-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 .home-head h1 {
   max-width: none;
   font-size: clamp(3rem, 9vw, 8.5rem);

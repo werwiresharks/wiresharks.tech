@@ -1,7 +1,7 @@
 import { Reveal, Words } from "../components/Reveal";
 import { CONTACT_HREF, CTFTIME_HREF, GITHUB_HREF } from "../site";
 
-const ACHIEVEMENTS = [
+export const ACHIEVEMENTS = [
   ["1st", "idktheCTF 2026", "Champions of 1,387 registered teams. 37,539 points, 113 solves."],
   ["22nd", "THE FINAL EXPLOIT 2026", "International division finalists at 0xvoid. Qualified for the Grand Finals in Amman, Jordan."],
   ["1st", "GMU Cyber Security Drone Competition", "The only high school team in the field, and it won."],
@@ -12,7 +12,7 @@ const ACHIEVEMENTS = [
   ["Top scorer", "Virginia HS Cyber Cup", "Advanced category. Team finished 5th."],
 ] as const;
 
-const EVENTS = [
+export const EVENTS = [
   {
     name: "0xvoid CTF 2026 — THE FINAL EXPLOIT",
     date: "Dec 29–31, 2026",
@@ -127,7 +127,7 @@ const EVENTS = [
   },
 ] as const;
 
-const HOSTED = [
+export const HOSTED = [
   {
     name: "IndyHAX 2026",
     href: "https://indyhax.com/",

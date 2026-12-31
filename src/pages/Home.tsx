@@ -2,18 +2,11 @@ import { Reveal, Words } from "../components/Reveal";
 import { Link } from "react-router-dom";
 import { CONTACT_EMAIL, CONTACT_HREF, CTFTIME_HREF, GITHUB_HREF } from "../site";
 
-const LINKS = [
-  { name: "CTF record", note: "Every comp, placement & live run", href: "/ctf", internal: true },
-  { name: "CTFtime", note: "Team profile · #746 overall", href: CTFTIME_HREF, internal: false },
-  { name: "GitHub", note: "github.com/werwiresharks", href: GITHUB_HREF, internal: false },
-  { name: "IndyHAX", note: "btw, we organized this comp", href: "https://indyhax.com/", internal: false },
-  {
-    name: "CyberSummit",
-    note: "btw, we organized this one too",
-    href: "https://tarushv.com/cybersummit",
-    internal: false,
-  },
-  { name: CONTACT_EMAIL, note: "Say hi", href: CONTACT_HREF, internal: false },
+const STATS = [
+  ["#746", "CTFtime global rank"],
+  ["131.441", "Rating"],
+  ["1st", "idktheCTF 2026"],
+  ["22nd", "THE FINAL EXPLOIT 2026, international"],
 ] as const;
 
 export function Home() {
@@ -34,58 +27,46 @@ export function Home() {
           <Reveal as="h1" delay={60} words>
             <Words>wiresharks.tech</Words>
           </Reveal>
-          <Reveal as="p" delay={120} className="page-lede">
-            Relentless CTF team. Deep technical mastery with active engagement and
-            problem-solving.
-          </Reveal>
-          <Reveal as="p" delay={180} className="home-head-meta">
-            1st idktheCTF 2026 · 22nd THE FINAL EXPLOIT 2026 · Grand finalists
+
+          <Reveal delay={140} className="home-stats">
+            {STATS.map(([value, label]) => (
+              <div key={label} className="home-stat">
+                <p className="home-stat-value">{value}</p>
+                <p className="label">{label}</p>
+              </div>
+            ))}
           </Reveal>
         </div>
       </header>
 
-      <section className="section tone-dark" aria-labelledby="home-links-title">
+      <section className="section home-about" aria-labelledby="home-about-title">
         <div className="wrap">
-          <header className="section-head">
-            <Reveal as="p" className="label">
-              <span className="index">01</span> / Find us
-            </Reveal>
-            <Reveal as="h2" delay={60} words>
-              <span id="home-links-title">
-                <Words>On the board.</Words>
-              </span>
-            </Reveal>
-          </header>
-
-          <div className="home-links">
-            {LINKS.map((link, index) => {
-              const inner = (
-                <>
-                  <span className="home-link-name">{link.name}</span>
-                  <span className="home-link-note">{link.note}</span>
-                  <span className="home-link-arrow" aria-hidden="true">
-                    {link.internal ? "→" : "↗"}
-                  </span>
-                </>
-              );
-              return (
-                <Reveal key={link.name} delay={index * 40}>
-                  {link.internal ? (
-                    <Link className="home-link" to={link.href}>
-                      {inner}
-                    </Link>
-                  ) : (
-                    <a className="home-link" href={link.href} target="_blank" rel="noreferrer">
-                      {inner}
-                    </a>
-                  )}
-                </Reveal>
-              );
-            })}
-          </div>
+          <Reveal as="h2" words>
+            <span id="home-about-title">
+              <Words>Who are we?</Words>
+            </span>
+          </Reveal>
+          <Reveal as="p" delay={80} className="home-about-text">
+            A CTF team. We play a lot, we place well, and we write down how every solve fell.
+            Champions of idktheCTF 2026, 22nd internationally at THE FINAL EXPLOIT 2026, and
+            through to the Grand Finals in Amman.
+          </Reveal>
+          <Reveal as="p" delay={140} className="home-about-text">
+            btw, we organized IndyHAX and CyberSummit too.
+          </Reveal>
+          <Reveal as="p" delay={200} className="home-about-links">
+            <Link to="/ctf">the record</Link> ·{" "}
+            <a href={CTFTIME_HREF} target="_blank" rel="noreferrer">
+              ctftime
+            </a>{" "}
+            ·{" "}
+            <a href={GITHUB_HREF} target="_blank" rel="noreferrer">
+              github
+            </a>{" "}
+            · <a href={CONTACT_HREF}>{CONTACT_EMAIL}</a>
+          </Reveal>
         </div>
       </section>
-
     </div>
   );
 }
