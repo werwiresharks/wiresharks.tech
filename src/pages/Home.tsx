@@ -1,6 +1,6 @@
 import { Reveal, Words } from "../components/Reveal";
 import { Link } from "react-router-dom";
-import { CONTACT_EMAIL, CONTACT_HREF, CTFTIME_HREF, GITHUB_HREF } from "../site";
+import { CONTACT_EMAIL, CONTACT_HREF, CTFTIME_HREF, GITHUB_HREF, PARENT_HREF } from "../site";
 
 const STATS = [
   ["#500", "CTFtime global rank"],
@@ -22,7 +22,10 @@ export function Home() {
       <header className="page-head home-head">
         <div className="wrap">
           <Reveal as="p" className="label">
-            Capture the flag team · a Clove company
+            Capture the flag team ·{" "}
+            <a className="home-parent-link" href={PARENT_HREF} target="_blank" rel="noreferrer">
+              a Clove company
+            </a>
           </Reveal>
           <Reveal as="h1" delay={60} words>
             <Words>wiresharks.tech</Words>

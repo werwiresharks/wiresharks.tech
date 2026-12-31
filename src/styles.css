@@ -2170,6 +2170,15 @@ main:focus {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.home-parent-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--red);
+  text-underline-offset: 4px;
+}
+.home-parent-link:hover {
+  color: var(--fg);
+}
 .home-head h1 {
   max-width: none;
   font-size: clamp(3rem, 9vw, 8.5rem);
