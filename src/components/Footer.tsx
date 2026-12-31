@@ -7,10 +7,9 @@ import { RaptorWordmark } from "./RaptorWordmark";
 import { CloveWordmark } from "./CloveWordmark";
 
 const PRODUCTS = [
+  { to: "/ctf", label: "CTF", note: "Team" },
   { to: "/raptor", label: <RaptorWordmark />, note: "Agent" },
   { to: "/talon", label: "talon-1", note: "Model" },
-  { to: "/ctf", label: "CTF", note: "Team" },
-  { to: "/#faq", label: "FAQ", note: "Answers" },
 ];
 
 export function Footer() {
@@ -22,7 +21,7 @@ export function Footer() {
             <LogoMark />
             <Wordmark />
           </Link>
-          <p>Autonomous cybersecurity. An agent, and the local, open-weight model that powers it.</p>
+          <p>A dedicated capture-the-flag team. Champions of idktheCTF 2026, grand finalists at THE FINAL EXPLOIT 2026.</p>
           <a className="footer-parent" href={PARENT_HREF} target="_blank" rel="noreferrer">
             a <CloveWordmark /> company
             <span className="sr-only">(opens in a new tab)</span>
@@ -57,7 +56,7 @@ export function Footer() {
       <div className="wrap">
         <div className="footer-meta">
           <span>© {new Date().getFullYear()} Wiresharks</span>
-          <span>raptor / talon-1 / For authorized security work</span>
+          <span>CTF team / raptor / talon-1</span>
         </div>
       </div>
       <p className="footer-mark" aria-hidden="true">

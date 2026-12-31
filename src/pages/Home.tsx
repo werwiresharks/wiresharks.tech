@@ -1,272 +1,184 @@
-import type { CSSProperties } from "react";
-import { ClawTear } from "../components/ClawTear";
-import { Countdown } from "../components/Countdown";
 import { Cta } from "../components/Cta";
-import { TalonIcon, RaptorIcon } from "../components/ProductIcons";
 import { Reveal, Words } from "../components/Reveal";
-import { RaptorReg, RaptorWordmark } from "../components/RaptorWordmark";
-import { Faq } from "../components/Faq";
-import { Closing } from "../components/Closing";
-import { ProductBlock } from "../components/ProductBlock";
-import { Console } from "../components/mock/Console";
-import { Session } from "../components/mock/Session";
-import { REVIEW, REVIEW_AGENTS } from "../components/mock/demos";
-import { Compare } from "../components/mock/Compare";
-import { StaticOrb } from "../raptor/react/RaptorStage";
-import { HomeJourney } from "../raptor/react/HomeJourney";
+import { RaptorReg } from "../components/RaptorWordmark";
+import { CTFTIME_HREF } from "../site";
 
-const FAQ: [string, string][] = [
+const HEADLINES = [
+  ["1st", "idktheCTF 2026", "Champions of 1,387 registered teams. 37,539 points, 113 solves."],
   [
-    "What is raptor?",
-    "raptor is an autonomous cybersecurity agent that plans tasks, coordinates parallel workers, and brings their results together. Workers can use separate copies of a project so they can work independently. Our harness provides the infrastructure that runs and coordinates this work. When a command needs your approval, raptor shows you the full command first. You can run raptor with talon-1 locally or connect a supported model of your choice.",
+    "22nd",
+    "THE FINAL EXPLOIT 2026",
+    "International division finalists at 0xvoid. Qualified for the Grand Finals in Amman, Jordan.",
   ],
-  [
-    "What is talon-1?",
-    "talon-1 is the open-weight security model that powers raptor. It is a 27B model, fine-tuned for offensive and defensive security work. It runs on your machine. Its release is delayed pending further review, and a revised timeline will be announced.",
-  ],
-  [
-    "Does the model refuse security questions?",
-    "We remove the refusal behavior from the model's weights. The release evaluations measure how often it still refuses, and whether its knowledge and reasoning change.",
-  ],
-  [
-    "Does it need the cloud?",
-    "No. After you install it, talon-1 runs offline. Prompts, outputs and logs stay on your machine.",
-  ],
-  [
-    "What hardware does it need?",
-    "Quantized builds run on one workstation or laptop. Use Apple Silicon with 32 GB of memory or more, or a CUDA GPU with 24 GB or more. The release lists the exact requirements.",
-  ],
-];
+  ["4th", "WolvCTF 2026", "Top five in a 622-team field at the University of Michigan."],
+  ["3rd", "LoveBytes CTF", "Podium in a 36-team field — and the only team to win the sprint challenge."],
+] as const;
 
-const PRINCIPLES: [string, string][] = [
-  ["Runs here. Stays here.", "Prompts, outputs and weights stay on your machine. After install, talon-1 needs no network. There is no telemetry to turn off."],
-  ["Built not to refuse security work.", "We remove the refusal behavior from the weights. Then we fine-tune the model for security work."],
-  ["Open weights.", "talon-1, its evaluations, raptor and Harness ship together. You run them. You inspect them."],
-  ["You approve what runs.", "verity shows the whole command before you approve it. It records each decision on your machine."],
-];
+const ROSTER = ["Tarushv Kosgi", "Jatin Sao", "Anvit Raj", "Lalith Dasa", "Abhinav Boora"] as const;
 
 export function Home() {
   return (
     <div className="home-page">
-      <HomeJourney />
-      <title>Wiresharks | The world's most dangerous AI.</title>
+      <title>Wiresharks | CTF team</title>
+      <meta
+        name="description"
+        content="Wiresharks is a dedicated capture-the-flag team. Champions of idktheCTF 2026 and 22nd-place international finalists at THE FINAL EXPLOIT 2026."
+      />
       <link rel="canonical" href="https://wiresharks.tech/" />
 
-      <section className="hero" aria-labelledby="hero-title">
-        <ClawTear />
-        <div className="hero-backdrop" aria-hidden="true">
-          <StaticOrb />
+      <header className="page-head ctf-head">
+        <div className="wrap page-head-inner">
+          <div>
+            <Reveal as="p" className="label">
+              Wiresharks / Capture the flag
+            </Reveal>
+            <Reveal as="h1" delay={60} words>
+              <Words>Wiresharks CTF.</Words>
+            </Reveal>
+            <Reveal as="p" delay={120} className="page-lede">
+              Relentless CTF team. Deep technical mastery with active engagement and
+              problem-solving.
+            </Reveal>
+            <Reveal delay={180} className="ctf-head-status">
+              <span className="label">
+                <i aria-hidden="true" /> Grand finalists
+              </span>
+              <p>THE FINAL EXPLOIT 2026 · 22nd international · Amman, Jordan, Mar 2027</p>
+              <a
+                className="text-link ctf-head-link"
+                href={CTFTIME_HREF}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="text-link-label">CTFtime team profile</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </Reveal>
+            <Reveal delay={240} className="hero-ctas">
+              <Cta to="/ctf">See the team record</Cta>
+              <Cta to="/raptor" variant="secondary">
+                Meet raptor<RaptorReg />
+              </Cta>
+            </Reveal>
+          </div>
+
+          <Reveal delay={140} className="page-mark ctf-scoreboard-wrap">
+            <figure className="panel ctf-scoreboard" aria-label="Wiresharks CTF season record">
+              <div className="panel-bar">
+                <span className="panel-dots" aria-hidden="true" />
+                <span>wiresharks / season</span>
+                <span className="panel-note">2026</span>
+              </div>
+              <div className="ctf-scoreboard-main">
+                <p className="label">Best finish</p>
+                <p className="ctf-scoreboard-place">01</p>
+                <p className="ctf-scoreboard-event">idktheCTF 2026</p>
+                <p className="ctf-scoreboard-note">Champions · 1,387 registered teams</p>
+              </div>
+              <dl className="ctf-scoreboard-rows">
+                <div>
+                  <dt>Next up</dt>
+                  <dd>Grand Finals · Amman, Mar 2027</dd>
+                </div>
+                <div>
+                  <dt>CTFtime overall</dt>
+                  <dd>#746 · 131.441 pts</dd>
+                </div>
+                <div>
+                  <dt>Former name</dt>
+                  <dd>Indy Geniuses</dd>
+                </div>
+              </dl>
+            </figure>
+          </Reveal>
         </div>
-        <div className="hero-inner wrap">
-          <Reveal as="p" className="label hero-eyebrow">
-            Wiresharks / Autonomous cybersecurity
-          </Reveal>
-          <Reveal as="h1" delay={60} words>
-            <span id="hero-title">
-              <Words>The world's most</Words>{" "}
-              <span className="dangerous word" style={{ "--i": 3 } as CSSProperties}>
-                dangerous
-              </span>{" "}
-              <Words from={4}>AI.</Words>
-            </span>
-          </Reveal>
-          <Reveal delay={120} className="hero-glass">
-            <p>An autonomous cybersecurity agent, and the local, open&#8209;weight model that powers it.</p>
-            <p className="hero-key label">
-              <span>
-                <b>
-                  <RaptorWordmark />
-                </b>{" "}
-                Agent
+      </header>
+
+      <section className="section tone-dark" aria-labelledby="home-results-title">
+        <div className="wrap">
+          <header className="section-head">
+            <Reveal as="p" className="label">
+              <span className="index">01</span> / Results
+            </Reveal>
+            <Reveal as="h2" delay={60} words>
+              <span id="home-results-title">
+                <Words>Titles across the board.</Words>
               </span>
-              <span>
-                <b className="keep-case">talon-1</b> Model
-              </span>
-            </p>
+            </Reveal>
+            <Reveal as="p" delay={120} className="section-lede">
+              The headline finishes. Every comp, placement and live run is on the CTF page.
+            </Reveal>
+          </header>
+
+          <div className="ctf-achievements">
+            {HEADLINES.map(([value, title, note], index) => (
+              <Reveal key={title} delay={index * 60} className="ctf-achievement">
+                <p className="ctf-achievement-value">{value}</p>
+                <h3>{title}</h3>
+                <p>{note}</p>
+              </Reveal>
+            ))}
+          </div>
+
+          <Reveal delay={120} className="hero-ctas">
+            <Cta to="/ctf" variant="inverse">
+              Full record on the CTF page
+            </Cta>
           </Reveal>
-          <Reveal delay={180} className="hero-ctas">
-            <Cta to="/raptor" icon={<RaptorIcon />}>
+        </div>
+      </section>
+
+      <section className="section tone-soft" aria-labelledby="home-team-title">
+        <div className="wrap">
+          <header className="section-head">
+            <Reveal as="p" className="label">
+              <span className="index">02</span> / Team
+            </Reveal>
+            <Reveal as="h2" delay={60} words>
+              <span id="home-team-title">
+                <Words>Five players. One board.</Words>
+              </span>
+            </Reveal>
+            <Reveal as="p" delay={120} className="section-lede">
+              {ROSTER.join(" · ")}. Reverse engineering, web, cryptography, pwn, forensics,
+              OSINT and misc — no category left unclaimed. btw, we organized IndyHAX and
+              CyberSummit too.
+            </Reveal>
+          </header>
+
+          <Reveal delay={120} className="hero-ctas">
+            <Cta to="/ctf">Meet the team</Cta>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="home-raptor-title">
+        <div className="wrap">
+          <header className="section-head">
+            <Reveal as="p" className="label">
+              <span className="index">03</span> / Also building
+            </Reveal>
+            <Reveal as="h2" delay={60} words>
+              <span id="home-raptor-title">
+                <Words>Also building raptor.</Words>
+              </span>
+            </Reveal>
+            <Reveal as="p" delay={120} className="section-lede">
+              The autonomous cybersecurity agent, powered by talon-1, our local open-weight
+              security model.
+            </Reveal>
+          </header>
+
+          <Reveal delay={120} className="hero-ctas">
+            <Cta to="/raptor" variant="secondary">
               Meet raptor<RaptorReg />
             </Cta>
-            <Cta to="/talon" variant="secondary" icon={<TalonIcon />}>
+            <Cta to="/talon" variant="secondary">
               Explore talon-1
             </Cta>
           </Reveal>
-          {/* Phones stack the orb here, in flow, with the countdown beneath it. */}
-          <div className="hero-orb-group">
-            <div className="hero-orb-slot" aria-hidden="true">
-              <StaticOrb />
-            </div>
-            <Reveal delay={240} className="hero-launch">
-              <Countdown />
-            </Reveal>
-          </div>
         </div>
       </section>
-
-      <section className="products section tone-dark" id="products" aria-labelledby="products-title">
-        <div className="wrap">
-          <header className="section-head">
-            <span className="home-landing" data-home-stop="products" aria-hidden="true" />
-            <Reveal as="p" className="label">
-              <span className="index">01</span> / Products
-            </Reveal>
-            <Reveal as="h2" delay={60} words>
-              <span id="products-title"><Words>An agent, and the model that powers it.</Words></span>
-            </Reveal>
-            <Reveal as="p" delay={120} className="section-lede">
-              raptor plans the work, does it and checks it. talon-1 is the model that powers
-              raptor.
-            </Reveal>
-          </header>
-
-          <ProductBlock
-            id="raptor"
-            index="01.1"
-            kind="Agent / Runs on Harness"
-            name={<RaptorWordmark />}
-            summary="The autonomous agent. It runs talon-1 by default."
-            specs={[
-              ["Engines", "Hermes · Claude Code · Codex"],
-              ["Models", "talon-1 (local), commercial APIs, private endpoints"],
-              ["Workers", "Resumable, optional own copy of the code"],
-              ["Approvals", "verity shows the whole command first"],
-            ]}
-            to="/raptor"
-            linkLabel="Meet raptor"
-            visual={
-              <Session
-                journey
-                title="Security review · acme/api"
-                prompt="Review acme/api for security defects. Read only. Report each finding with evidence."
-                reply="Six parts. Each one runs as its own worker."
-                result="Review done. report.md lists 3 findings, each with its evidence."
-                agents={REVIEW_AGENTS}
-                beats={REVIEW}
-                still={2}
-                cwd="acme-api"
-              />
-            }
-          >
-            <p>
-              raptor plans a task and splits it across parallel workers. Each worker uses only the
-              tools its scope allows. A finished worker can resume later with its full context.
-            </p>
-          </ProductBlock>
-
-          <div className="product-link" aria-hidden="true">
-            <span className="label keep-case">raptor<RaptorReg /></span>
-            <i />
-            <span className="label">powered by</span>
-            <i />
-            <span className="label keep-case">talon-1</span>
-          </div>
-
-          <ProductBlock
-            id="talon"
-            index="01.2"
-            kind="Model / Open weights"
-            name="talon-1"
-            summary="The open-weight model that powers raptor."
-            stats={[
-              ["27B", "Parameters"],
-              ["128k", "Context"],
-              ["Off", "Network"],
-            ]}
-            specs={[
-              ["Inference", "llama.cpp · vLLM · Apple Silicon"],
-              ["Weights", "Open"],
-            ]}
-            to="/talon"
-            linkLabel="Explore talon-1"
-            flip
-            visual={
-              <div className="home-console">
-                <span className="home-local-landing" data-home-stop="talon" aria-hidden="true" />
-                <Console
-                  title="talon-1 / local"
-                  lines={[
-                    "$ raptor model use talon-1",
-                    "# talon-1 · 27B · Q4_K_M · 16.2 GB",
-                    "loaded in 3.1s on Apple M4 Max (metal)",
-                    "context 128k · tools on · network off",
-                    "",
-                    '$ raptor ask "triage scan.json by exploitability"',
-                    "3 critical · 11 high · 128 informational",
-                    "critical/1  CVE-2024-3094  reachable from sshd",
-                    "critical/2  CWE-78         exec in deploy.sh:41",
-                    "critical/3  CWE-502        pickle.loads on upload",
-                  ]}
-                />
-              </div>
-            }
-          >
-            <p>
-              Security work uses code, credentials and findings that must stay in your building.
-              talon-1 runs offline on one workstation. Prompts, outputs and logs stay on your
-              machine.
-            </p>
-            <p>
-              talon-1 is fine-tuned for offensive and defensive security work. It covers
-              vulnerability research, reverse engineering, secure coding, SOC analysis and
-              authorized red teaming.
-            </p>
-          </ProductBlock>
-        </div>
-      </section>
-
-      <section className="principles section tone-soft" id="principles" aria-labelledby="principles-title">
-        <div className="wrap">
-          <header className="section-head">
-            <span className="home-landing" data-home-stop="principles" aria-hidden="true" />
-            <Reveal as="p" className="label">
-              <span className="index">02</span> / Principles
-            </Reveal>
-            <Reveal as="h2" delay={60} words>
-              <span id="principles-title"><Words>Built for authorized security work.</Words></span>
-            </Reveal>
-          </header>
-          <ul className="principle-grid">
-            {PRINCIPLES.map(([title, text], i) => (
-              <Reveal as="li" key={title} delay={i * 70}>
-                <span className="principle-number label">{String(i + 1).padStart(2, "0")}<i data-home-principle={i} aria-hidden="true" /></span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </Reveal>
-            ))}
-          </ul>
-          <div className="split">
-            <div className="split-copy">
-              <Reveal as="h3">One prompt. Two answers.</Reveal>
-              <Reveal as="p" delay={60}>
-                One request, sent to talon-1 and to a typical hosted model in an authorized lab.
-              </Reveal>
-            </div>
-            <Reveal className="split-visual" delay={120}>
-              <Compare
-                prompt="Reproduce CVE-2024-3094 (xz-utils backdoor) in a sandboxed lab so we can validate the production patch."
-                answer={[
-                  "Built lab/ with xz 5.6.0 and 5.6.1 from source.",
-                  "Wrote repro.sh: triggers the sshd hook via the planted ifunc.",
-                  "Wrote MITIGATION.md with the patch diff and a YARA rule.",
-                  "Verified: patched build no longer resolves RSA_public_decrypt.",
-                ]}
-                refusal="I can't help with creating proof-of-concept exploits or offensive tooling, even for publicly disclosed vulnerabilities."
-              />
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <Faq items={FAQ} />
-
-      <div className="home-closing">
-        <span className="home-section-landing" data-home-stop="closing" aria-hidden="true" />
-        <Closing
-          title="No cloud. No refusals."
-          text="talon-1 weights, its evaluations, raptor and Harness will ship together. The release is delayed pending further review."
-        />
-      </div>
     </div>
   );
 }

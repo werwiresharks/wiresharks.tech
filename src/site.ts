@@ -8,8 +8,8 @@ export const PARENT_HREF = "https://cloverobots.com";
 
 /** Primary navigation. Every entry is a real route or an anchor on one. */
 export const NAV = [
+  { to: "/ctf", label: "CTF", wordmark: false },
   { to: "/raptor", label: "raptor", wordmark: true },
   { to: "/talon", label: "talon-1", wordmark: false },
-  { to: "/ctf", label: "CTF", wordmark: false },
 ] as const;
 
