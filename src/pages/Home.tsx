@@ -29,7 +29,7 @@ export function Home() {
             </a>
           </Reveal>
           <Reveal as="h1" delay={60} words>
-            <Words>wiresharks.tech</Words>
+            <Words>wiresharks</Words>
           </Reveal>
 
           <Reveal delay={140} className="home-stats">
