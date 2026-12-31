@@ -2134,7 +2134,8 @@ main:focus {
 }
 .home-stat-value {
   font-family: var(--mono);
-  font-size: var(--fs-stat);
+  font-size: clamp(26px, 3.4vw, 44px);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.04em;
   line-height: 1;
