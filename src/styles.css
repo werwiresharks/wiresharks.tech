@@ -510,6 +510,14 @@ main:focus {
   gap: 10px;
   color: var(--fg);
 }
+.brand-home {
+  display: inline-flex;
+  align-items: center;
+  color: var(--fg);
+}
+.brand-parent:hover {
+  color: var(--fg);
+}
 .brand-stack {
   display: inline-flex;
   flex-direction: column;
