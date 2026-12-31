@@ -238,7 +238,7 @@ export function Ctf() {
                 </div>
                 <div>
                   <dt>CTFtime overall</dt>
-                  <dd>#746 · 131.441 pts</dd>
+                  <dd>#500 · 180.981 pts</dd>
                 </div>
                 <div>
                   <dt>Former name</dt>

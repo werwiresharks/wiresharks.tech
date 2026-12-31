@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { CONTACT_EMAIL, CONTACT_HREF, CTFTIME_HREF, GITHUB_HREF } from "../site";
 
 const STATS = [
-  ["#746", "CTFtime global rank"],
-  ["131.441", "Rating"],
+  ["#500", "CTFtime global rank"],
+  ["180.981", "Rating"],
   ["1st", "idktheCTF 2026"],
   ["22nd", "THE FINAL EXPLOIT 2026, international"],
 ] as const;
