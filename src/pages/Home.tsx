@@ -31,7 +31,7 @@ export function Home() {
       <header className="page-head home-head">
         <div className="wrap">
           <Reveal as="p" className="label">
-            Capture the flag team
+            Capture the flag team · a Clove company
           </Reveal>
           <Reveal as="h1" delay={60} words>
             <Words>wiresharks.tech</Words>

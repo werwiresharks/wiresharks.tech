@@ -5,6 +5,7 @@ import { CONTACT_HREF, NAV } from "../site";
 import { LogoMark } from "./LogoMark";
 import { Wordmark } from "./Wordmark";
 import { RaptorWordmark } from "./RaptorWordmark";
+import { CloveWordmark } from "./CloveWordmark";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -114,9 +115,14 @@ export function Header() {
   return (
     <header ref={header} className={`masthead${scrolled ? " scrolled" : ""}${open ? " menu-open" : ""}`}>
       <div className={`masthead-bar${dark ? " tone-dark" : ""}`}>
-        <Link className="brand-link" to="/" aria-label="Wiresharks home">
+        <Link className="brand-link" to="/" aria-label="Wiresharks home, a Clove company">
           <LogoMark />
-          <Wordmark />
+          <span className="brand-stack">
+            <Wordmark />
+            <span className="brand-parent">
+              a <CloveWordmark /> company
+            </span>
+          </span>
         </Link>
         <button
           ref={toggle}

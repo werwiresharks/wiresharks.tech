@@ -38,6 +38,29 @@ export function Footer() {
             ))}
           </ul>
         </nav>
+        <nav className="footer-col" aria-label="Companies">
+          <h2 className="label">Companies</h2>
+          <ul>
+            <li>
+              <a href={PARENT_HREF} target="_blank" rel="noreferrer">
+                Clove Robotics <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
+              </a>
+              <span className="label">Execution models</span>
+            </li>
+            <li>
+              <a href="https://totalkinematics.tech" target="_blank" rel="noreferrer">
+                Total Kinematics <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
+              </a>
+              <span className="label">Robot design</span>
+            </li>
+            <li>
+              <a href="https://buildbanu.vercel.app" target="_blank" rel="noreferrer">
+                Banu <ArrowUpRight size={12} weight="bold" aria-hidden="true" />
+              </a>
+              <span className="label">Hazardous-zone sensing</span>
+            </li>
+          </ul>
+        </nav>
         <div className="footer-col">
           <h2 className="label">Company</h2>
           <ul>

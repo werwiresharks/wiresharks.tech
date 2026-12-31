@@ -510,6 +510,30 @@ main:focus {
   gap: 10px;
   color: var(--fg);
 }
+.brand-stack {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.brand-parent {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.brand-parent .clove-wordmark {
+  flex: none;
+  height: 13px;
+  width: auto;
+  transform: translateY(calc(13px * 26 / 188));
+}
+@media (max-width: 599px) {
+  .brand-parent {
+    display: none;
+  }
+}
 .logo-mark {
   width: 29px;
   height: 21px;
@@ -2805,7 +2829,7 @@ main:focus {
 }
 .footer-inner {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 3fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr);
   gap: 48px;
 }
 .footer-brand p {
