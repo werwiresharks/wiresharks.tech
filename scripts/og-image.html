@@ -1,6 +1,6 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
-<!-- Source of public/og-image.jpg. Copy into dist/ after a build (fonts resolve from dist/assets), open at 1200x630, screenshot, and export as a q88 JPEG. -->
+<!-- Source of public/og-image.jpg. Copy into dist/ after a build (fonts resolve from dist/assets), open at 1200x630, screenshot, and export as a q88 JPEG. Then refresh scripts/og-image.jpg.b64 (base64 of the JPEG); the build decodes it into dist/ because binaries cannot be pushed through the GitHub connector. -->
 <style>
 @font-face{font-family:Geist;font-weight:400;src:url(./assets/geist-latin-400-normal-B40WzpMT.woff2)}
 @font-face{font-family:Geist;font-weight:500;src:url(./assets/geist-latin-500-normal-CTWBw9NS.woff2)}
@@ -29,8 +29,8 @@ svg.orb{position:absolute;right:-120px;top:40px;width:620px;height:620px}
     <span class="wm">WIRE<span>SHARKS</span><i></i></span>
   </div>
   <div class="parent">a<svg viewBox="0 0 541.56 188" aria-label="Clove"><path fill-rule="evenodd" fill="#9b9b98" d="M140.56 140.42A66 66 0 1 1 140.56 55.58L125.24 68.43A46 46 0 1 0 125.24 127.57ZM154.56 24h20v138h-20ZM309.56 62h21.85L357.56 121.43L383.71 62h21.85L361.56 162h-8ZM506.54 144.01A52 52 0 1 1 516.77 121L434.85 121A32 32 0 0 0 490.78 131.7ZM434.85 103A32 32 0 0 1 496.27 103ZM298.79 98.54A52 52 0 1 1 273.77 66.52L264.07 84.01A32 32 0 1 0 279.47 103.72Z"/><rect x="271.66" y="76.14" width="20" height="20" fill="#9b9b98"/></svg>company</div>
-  <h1>The world's most<br><span class="d">dangerous</span> AI.</h1>
-  <div class="meta"><span><i></i><b>raptor<span class="reg">®</span></b>Agent</span><span><b class="plain">talon-1</b>Model</span><span>Release delayed</span></div>
+  <h1>Relentless<br><span class="d">CTF</span> team.</h1>
+  <div class="meta"><span><i></i><b>1st</b>idktheCTF 2026</span><span><b class="plain">22nd</b>Final Exploit</span><span>Grand finalists</span></div>
   <svg class="orb" viewBox="-310 -310 620 620" id="orb"></svg>
 </div>
 <script>
