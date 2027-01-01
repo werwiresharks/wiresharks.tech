@@ -2416,6 +2416,14 @@ main:focus {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+.ctf-roster-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+.ctf-roster-social a:hover {
+  color: var(--fg);
+}
 .ctf-roster-group {
   margin-top: clamp(36px, 5vw, 56px);
 }

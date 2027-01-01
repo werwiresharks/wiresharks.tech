@@ -137,6 +137,7 @@ const ROSTER = [
     role: "Captain / coordination",
     group: "Staff",
     linkedin: "https://www.linkedin.com/in/tarushv/",
+    site: "https://tarushv.com",
   },
   {
     name: "Jatin Sao",
@@ -144,6 +145,7 @@ const ROSTER = [
     role: "Player",
     group: "Players",
     linkedin: "https://www.linkedin.com/in/jatinsao/",
+    site: "",
   },
   {
     name: "Anvit Raj",
@@ -151,6 +153,7 @@ const ROSTER = [
     role: "Player",
     group: "Players",
     linkedin: "https://www.linkedin.com/in/anvit-raj/",
+    site: "",
   },
   {
     name: "Lalith Dasa",
@@ -158,6 +161,7 @@ const ROSTER = [
     role: "Player",
     group: "Players",
     linkedin: "https://www.linkedin.com/in/lalith-eshwar-dasa-053094403/",
+    site: "https://lalithdasa.com",
   },
   {
     name: "Abhinav Boora",
@@ -165,6 +169,7 @@ const ROSTER = [
     role: "Player",
     group: "Players",
     linkedin: "https://www.linkedin.com/in/abhinavboora/",
+    site: "https://abhiboora.com",
   },
 ] as const;
 
@@ -348,13 +353,7 @@ export function Ctf() {
               <ol className="ctf-roster">
                 {ROSTER.filter((player) => player.group === group).map((player, index) => (
                   <Reveal as="li" key={player.name} delay={index * 40}>
-                    <a
-                      className="ctf-roster-link"
-                      href={player.linkedin}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`${player.name} on LinkedIn (opens in a new tab)`}
-                    >
+                    <div className="ctf-roster-link">
                       <span className="ctf-roster-avatar" aria-hidden="true">
                         {player.name
                           .split(" ")
@@ -366,9 +365,26 @@ export function Ctf() {
                       {player.handle && <p className="ctf-roster-handle">@{player.handle}</p>}
                       <p className="label">{player.role}</p>
                       <span className="ctf-roster-social">
-                        LinkedIn <span aria-hidden="true">↗</span>
+                        <a
+                          href={player.linkedin}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`${player.name} on LinkedIn (opens in a new tab)`}
+                        >
+                          LinkedIn <span aria-hidden="true">↗</span>
+                        </a>
+                        {player.site && (
+                          <a
+                            href={player.site}
+                            target="_blank"
+                            rel="noreferrer"
+                            aria-label={`${player.name} website (opens in a new tab)`}
+                          >
+                            {player.site.replace("https://", "")} <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
                       </span>
-                    </a>
+                    </div>
                   </Reveal>
                 ))}
               </ol>
