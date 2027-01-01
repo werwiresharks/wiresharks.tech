@@ -2140,8 +2140,10 @@ main:focus {
   letter-spacing: -0.04em;
   line-height: 1;
 }
-.home-stat:nth-child(3) {
-  transform: translateX(-20px);
+@media (min-width: 768px) {
+  .home-stat:nth-child(3) {
+    transform: translateX(-20px);
+  }
 }
 .home-stat .label {
   margin-top: 10px;
